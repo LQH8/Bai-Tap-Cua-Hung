@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="BTgit.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Danh sách nhân viên</h1>
+    <button class="btn-add" onclick="openAddEmployeeModal()">Thêm mới</button>
+    <table id="employeeTable">
+      <thead>
+        <tr>
+          <th>Tên</th>
+          <th>Vị trí</th>
+          <th>Tuổi</th>
+          <th>Email</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Employee data will be populated here -->
+      </tbody>
+    </table>
+  </div>
+
+  <div id="overlay" class="overlay" onclick="closeModal()"></div>
+
+  <!-- Add/Edit Employee Modal -->
+  <div id="employeeModal" class="modal">
+    <form id="employeeForm" onsubmit="saveEmployee(event)">
+      <h2 id="modalTitle">Thêm mới nhân viên</h2>
+      <input type="hidden" id="employeeId">
+      <label for="name">Tên:</label>
+      <input type="text" id="name" placeholder="Nhập tên" required>
+      <label for="position">Vị trí:</label>
+      <input type="text" id="position" placeholder="Nhập vị trí" required>
+      <label for="age">Tuổi:</label>
+      <input type="number" id="age" placeholder="Nhập tuổi" required>
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Nhập email" required>
+      <div class="modal-actions">
+        <button type="submit" class="btn-save">Lưu</button>
+        <button type="button" class="btn-cancel" onclick="closeModal()">Đóng</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- View Employee Modal -->
+  <div id="viewModal" class="modal view-modal">
+    <h2>Thông tin nhân viên</h2>
+    <div class="view-field"><strong>Tên:</strong> <span id="viewName"></span></div>
+    <div class="view-field"><strong>Vị trí:</strong> <span id="viewPosition"></span></div>
+    <div class="view-field"><strong>Tuổi:</strong> <span id="viewAge"></span></div>
+    <div class="view-field"><strong>Email:</strong> <span id="viewEmail"></span></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+
+  <script src="BTgit.js"></script>
+</body>
+</html>
